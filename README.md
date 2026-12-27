@@ -28,6 +28,7 @@ There is no `deploy` script by design; deploy with the Wrangler command above. `
 - Camera presets: overview, desk, server rack and rooftop. Drag to orbit, scroll/pinch to zoom.
 - Overdrive changes neon/LED colors and speeds up infrastructure animation.
 - Audio is muted by default and synthesized locally with Web Audio after opting in.
+- **About me** (top-right pill) opens the author's portfolio at https://hoaxvo16-portfolio.pages.dev in a new tab.
 
 Nothing is persisted: time, weather, camera, audio and Overdrive reset on reload.
 

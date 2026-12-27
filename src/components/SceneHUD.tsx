@@ -6,9 +6,11 @@ import {
   CloudLightning,
   CloudRain,
   Code2,
+  ExternalLink,
   Radio,
   Server,
   Sun,
+  UserRound,
   Volume2,
   VolumeX,
   Zap,
@@ -113,13 +115,27 @@ export function SceneHUD({
         </div>
       </section>
 
-      {/* Scene identity */}
-      <div className="absolute right-5 top-5 hidden text-right lg:block">
-        <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-fuchsia-300/65">Interactive diorama</div>
-        <h1 className="mt-1.5 max-w-[330px] text-[22px] font-medium leading-[1.08] tracking-[-0.035em] text-white/90">
-          Saigon Cyberpunk<br />Coding Bunker
-        </h1>
-        <div className="mt-2 font-mono text-[8px] uppercase tracking-[0.17em] text-slate-500">10.7769° N · 106.7009° E</div>
+      {/* About link + scene identity */}
+      <div className="absolute right-3 top-3 flex flex-col items-end gap-2 sm:right-5 sm:top-5">
+        <a
+          href="https://hoaxvo16-portfolio.pages.dev"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="About me — mở portfolio trong tab mới"
+          title="About me"
+          className="glass-panel group pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-cyan-100/85 transition-all hover:border-cyan-300/40 hover:text-white hover:shadow-[0_0_24px_-6px_rgba(77,247,255,.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 sm:px-3"
+        >
+          <UserRound className="h-3.5 w-3.5 text-fuchsia-300/85 transition-colors group-hover:text-fuchsia-200" />
+          <span className="hidden sm:inline">About me</span>
+          <ExternalLink className="hidden h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 sm:block" />
+        </a>
+        <div className="hidden text-right lg:block">
+          <div className="font-mono text-[9px] uppercase tracking-[0.28em] text-fuchsia-300/65">Interactive diorama</div>
+          <h1 className="mt-1.5 max-w-[330px] text-[22px] font-medium leading-[1.08] tracking-[-0.035em] text-white/90">
+            Saigon Cyberpunk<br />Coding Bunker
+          </h1>
+          <div className="mt-2 font-mono text-[8px] uppercase tracking-[0.17em] text-slate-500">10.7769° N · 106.7009° E</div>
+        </div>
       </div>
 
       {/* Control deck */}

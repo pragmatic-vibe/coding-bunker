@@ -21,6 +21,8 @@ npx wrangler pages deploy out --project-name=saigon-coding-bunker
 
 There is no `deploy` script by design; deploy with the Wrangler command above. `wrangler.jsonc` sets `pages_build_output_dir: "./out"`. The Next.js config uses `output: "export"`, and the 3D canvas is loaded client-side only.
 
+GitHub Actions (`.github/workflows/deploy.yml`) runs on pushes and pull requests to `main` (and manual dispatch): the build job runs `npm ci`, typecheck, lint and build, and the deploy job publishes `out/` to Cloudflare Pages project `saigon-coding-bunker` on `main` using the `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID` repository secrets. If the token secret is missing, the deploy job skips with a warning instead of failing.
+
 ## Controls
 
 - **LIVE** keeps scene lighting synchronized with the device clock; scrubbing the 24-hour timeline switches to manual time.
